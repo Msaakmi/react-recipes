@@ -1,4 +1,3 @@
-
 import './App.css'
 import { Routes, Route, Navigate } from 'react-router'
 import { useState } from 'react'
@@ -15,7 +14,8 @@ function App() {
 
   const toggleFavorite = (recipeId) => {
      if(favoriteIds.includes(recipeId)){
-      favoriteIds.filter((favorite) => (recipeId !== favorite))
+      const updatedFavoriteIds = favoriteIds.filter((favorite) => (recipeId !== favorite))
+      setFavoriteIds(updatedFavoriteIds)
      }else{
       setFavoriteIds([...favoriteIds, recipeId])
      }
@@ -27,7 +27,7 @@ function App() {
     <main className='App page'>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/favoritas" element={<Favorites favorites={favoriteIds}/>} />
+        <Route path="/favoritas" element={<Favorites recipes={RECIPES } favoriteIds={favoriteIds} toggleFavorite={toggleFavorite}/>} />
         <Route path="/favs" element={<Navigate to="/favoritas" replace />} />
         <Route path="/recetas" element={<Recipies recipes={RECIPES} favoriteIds={favoriteIds} toggleFavorite={toggleFavorite}/>} />
         <Route path="*" element={<NotFound />} />
