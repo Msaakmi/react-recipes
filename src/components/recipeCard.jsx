@@ -1,13 +1,13 @@
 
-function RecipeCard ({ recipies, onToggle, favorite }) {
+function RecipeCard ({ recipes, favoriteIds, toggleFavorite }) {
   return(
     <div className="recipie-list">
-        {recipies.map(recipie => (
-          <div key={recipie.id} className="RecipeCard">
-            <div className="recipe-emoji">{recipie.emoji}</div>
-            <h3>{recipie.name}</h3>
-            <p>Tiempo de preparación: <strong>{recipie.minutes}</strong> mins.</p>
-            <button onClick={onToggle}>{favorite ? "★ Quitar de favoritas": "☆ Añadir a favoritas"}</button>
+        {recipes.map(recipe => (
+          <div key={recipe.id} className="RecipeCard">
+            <div className="recipe-emoji">{recipe.emoji}</div>
+            <h3>{recipe.name}</h3>
+            <p>Tiempo de preparación: <strong>{recipe.minutes}</strong> mins.</p>
+            <button onClick={() => toggleFavorite(recipe.id)}>{favoriteIds.includes(recipe.id) ? "★ Quitar de favoritas": "☆ Añadir a favoritas"}</button>
           </div>
         ))}
       </div>

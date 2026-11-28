@@ -11,25 +11,25 @@ import NotFound from './pages/notFound'
 
 
 function App() {
-  const [favorites, setFavorites] = useState([])
+  const [favoriteIds, setFavoriteIds] = useState([])
 
-  const handleFavorites = (id) => {
-     if(favorites.includes(id)){
-      favorites.filter((favorite) => (id !== favorite))
+  const toggleFavorite = (recipeId) => {
+     if(favoriteIds.includes(recipeId)){
+      favoriteIds.filter((favorite) => (recipeId !== favorite))
      }else{
-      setFavorites([...favorites, id])
+      setFavoriteIds([...favoriteIds, recipeId])
      }
   }
 
   return (
     <>
-    <Navbar favorites={favorites}/>
+    <Navbar favorites={favoriteIds}/>
     <main className='App page'>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/favoritas" element={<Favorites favorites={favorites}/>} />
+        <Route path="/favoritas" element={<Favorites favorites={favoriteIds}/>} />
         <Route path="/favs" element={<Navigate to="/favoritas" replace />} />
-        <Route path="/recetas" element={<Recipies recipies={RECIPES} onFavorite={handleFavorites}/>} />
+        <Route path="/recetas" element={<Recipies recipes={RECIPES} favoriteIds={favoriteIds} toggleFavorite={toggleFavorite}/>} />
         <Route path="*" element={<NotFound />} />
 
       </Routes>

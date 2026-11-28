@@ -1,10 +1,10 @@
 import RecipeCard from "../../components/recipeCard"
 
-function Recipies ({ recipies, onFavorite }) {
+function Recipies ({ recipes, favoriteIds, toggleFavorite }) {
   return (
     <div>
       <h1>Recetas</h1>
-      <RecipeCard recipies={recipies} onToggle={onFavorite}/>
+      <RecipeCard recipies={recipes} favoriteIds={favoriteIds} toggleFavorite={toggleFavorite}/>
     </div>
   )
 }
