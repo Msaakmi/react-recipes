@@ -1,11 +1,11 @@
 import { NavLink } from "react-router";
 
-function Navbar ({favorites}) {
+function Navbar ({favoriteIds}) {
   return (
     <nav className="Navbar">
       <NavLink to="/">Home</NavLink>
       <NavLink to="/recetas">Recetas</NavLink>
-      <NavLink to="/favoritas">⭐ Favoritas ({favorites.length})</NavLink>
+      <NavLink to="/favoritas">⭐ Favoritas ({favoriteIds.length})</NavLink>
     </nav>
   )
 }

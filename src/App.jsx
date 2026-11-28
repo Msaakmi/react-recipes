@@ -23,10 +23,10 @@ function App() {
 
   return (
     <>
-    <Navbar favorites={favoriteIds}/>
+    <Navbar favoriteIds={favoriteIds}/>
     <main className='App page'>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home favoriteIds={favoriteIds}/>} />
         <Route path="/favoritas" element={<Favorites recipes={RECIPES } favoriteIds={favoriteIds} toggleFavorite={toggleFavorite}/>} />
         <Route path="/favs" element={<Navigate to="/favoritas" replace />} />
         <Route path="/recetas" element={<Recipies recipes={RECIPES} favoriteIds={favoriteIds} toggleFavorite={toggleFavorite}/>} />

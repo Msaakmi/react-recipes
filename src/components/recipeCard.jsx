@@ -1,9 +1,9 @@
 
 function RecipeCard ({ recipes, favoriteIds, toggleFavorite }) {
   return(
-    <div className="recipie-list">
+    <div className="recipe-list">
         {recipes.map(recipe => (
-          <div key={recipe.id} className="RecipeCard">
+          <div key={recipe.id} className={favoriteIds.includes(recipe.id) ? "RecipeCard favorite" : "RecipeCard"}>
             <div className="recipe-emoji">{recipe.emoji}</div>
             <h3>{recipe.name}</h3>
             <p>Tiempo de preparación: <strong>{recipe.minutes}</strong> mins.</p>
