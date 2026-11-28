@@ -1,0 +1,46 @@
+/* src/App.css */
+.Navbar {
+  display: flex;
+  gap: 24px;
+  padding: 12px 24px;
+  background: #9a3412;
+}
+ 
+.Navbar a {
+  color: #fed7aa;
+  text-decoration: none;
+  font-size: 18px;
+}
+ 
+.Navbar a.active {
+  color: white;
+  font-weight: bold;
+}
+ 
+.page {
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+ 
+.recipe-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+ 
+.RecipeCard {
+  padding: 16px;
+  text-align: center;
+  background: white;
+  border-radius: 10px;
+}
+ 
+.recipe-emoji {
+  font-size: 48px;
+}
+ 
+.RecipeCard button {
+  padding: 6px 10px;
+  cursor: pointer;
+}
